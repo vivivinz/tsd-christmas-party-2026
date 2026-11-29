@@ -4,46 +4,53 @@
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
-   EDIT THE PROGRAM HERE
-   time:  text in the gold pill (use "" to hide the pill for that item)
-   title: activity name
-   act:   1–4 (act names are in ACTS below)
-   Items whose title contains "Raffle" get a gift-ticket icon automatically;
-   the LAST item is styled as the finale (disco ball + confetti).
+   SETTINGS
+   SHOW_ITEM_TIMES: false hides every item's time pill (the
+   "6:00 PM Onwards" header line is always shown). Only the Mass card has
+   a time; the evening program items are left blank on purpose.
+   --------------------------------------------------------------------- */
+var SHOW_ITEM_TIMES = true;
+
+/* ---------------------------------------------------------------------
+   EDIT THE PROGRAM HERE (one entry per card, in order)
+   part:    "before" (Before the Program) or "program" (Program Proper)
+   time:    text in the gold pill ("" hides the pill for that card)
+   title:   creative title (large serif)
+   segment: what it is (smaller line under the title)
+   items:   optional sub-items, shown as a list (long) or chips (short)
+   Titles/segments containing "Raffle" get a gift-ticket icon; the LAST
+   card is styled as the finale (disco ball + confetti).
    --------------------------------------------------------------------- */
 var PROGRAM = [
-  { time: '5:00 – 5:30 PM', title: 'Registration', act: 1 },
-  { time: '5:30 – 5:45 PM', title: 'Short Introduction / Activity', act: 1 },
-  { time: '5:45 – 5:50 PM', title: 'Prayer', act: 1 },
-  { time: '5:50 – 6:00 PM', title: 'Welcoming of Guests', act: 1 },
-  { time: '6:00 – 6:10 PM', title: 'Opening Remarks', act: 1 },
-  { time: '6:10 – 6:20 PM', title: 'Powerful Message', act: 1 },
-
-  { time: '6:20 – 6:40 PM', title: 'Ice Breaker', act: 2 },
-  { time: '6:40 – 6:45 PM', title: 'Raffle (First Set)', act: 2 },
-  { time: '6:45 – 7:00 PM', title: 'Game 1', act: 2 },
-  { time: '7:00 – 7:05 PM', title: 'Teaser Video for Ka-Voice', act: 2 },
-  { time: '7:05 – 7:20 PM', title: 'Game 2', act: 2 },
-  { time: '7:20 – 7:30 PM', title: 'Raffle (Second Set)', act: 2 },
-
-  { time: '7:30 – 8:00 PM', title: 'Dinner (Band 1st Set)', act: 3 },
-  { time: '8:00 – 9:00 PM', title: 'Ka-Voice Proper', act: 3 },
-  { time: '9:00 – 9:10 PM', title: 'TSD Management Production Number', act: 3 },
-
-  { time: '9:10 – 9:20 PM', title: 'Raffle (Last)', act: 4 },
-  { time: '9:20 – 9:25 PM', title: 'Closing Remarks', act: 4 },
-  { time: '9:25 – 9:30 PM', title: 'Awarding of Winners', act: 4 },
-  { time: '9:30 PM – End', title: 'Band Last Set', act: 4 },
-  { time: '', title: 'Party Time', act: 4 }
+  { part: 'before', time: '3:00 PM', title: 'Blessed Connection',
+    segment: 'Mass' },
+  { part: 'program', time: '', title: 'Power On!',
+    segment: 'Program Proper: 1st Band Set' },
+  { part: 'program', time: '', title: 'Empowering Messages',
+    segment: 'Messages',
+    items: ['General Manager', 'Dir. Alma', 'BEA President', 'Boss RVn',
+            'Board of Directors', 'Inspirational messages from all TSD Engineers'] },
+  { part: 'program', time: '', title: 'Recharge & Refuel',
+    segment: 'Dinner Time with 2nd Band Set' },
+  { part: 'program', time: '', title: 'Powered by Passion',
+    segment: 'Ka-Voice',
+    items: ['Presentation of Judges', 'The Contest'] },
+  { part: 'program', time: '', title: 'The Gift Circuit',
+    segment: 'Monito/Monita Gift Giving' },
+  { part: 'program', time: '', title: 'Stronger Awards',
+    segment: 'Awarding and Teaser of the Substation Contest' },
+  { part: 'program', time: '', title: 'Power Draw',
+    segment: 'Raffle' },
+  { part: 'program', time: '', title: 'Full Load Finale',
+    segment: 'Finale Band Performance and Party' }
 ];
 
-/* Act headers: name + the Christmas elements used for that header
-   (marker = hangs on the light wire, deco = beside the header). */
-var ACTS = {
-  1: { name: 'The Welcome',        marker: 'black-bow',    deco: 'candle' },
-  2: { name: 'Games & Giveaways',  marker: 'holly',        deco: 'gift-red' },
-  3: { name: 'Dinner & Showcase',  marker: 'red-ornament', deco: 'champagne-glasses' },
-  4: { name: 'The Grand Finale',   marker: 'gold-ribbon',  deco: 'christmas-tree' }
+/* The two headers. style "quiet" = calm header (Mass); "main" = prominent.
+   marker = element hanging on the light wire, deco = beside the header. */
+var PARTS = {
+  before:  { title: 'Before the Program', style: 'quiet', deco: 'candle' },
+  program: { title: 'Program Proper', note: '6:00 PM Onwards', style: 'main',
+             marker: 'black-bow', deco: 'gift-red' }
 };
 
 /* Section text */
@@ -63,7 +70,6 @@ var PROGRAM_COPY = {
   var doc = document;
   var $ = function (s, r) { return (r || doc).querySelector(s); };
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
 
   // intrinsic sizes of the decorative webp files (for width/height attributes)
   var SIZES = {
@@ -73,8 +79,8 @@ var PROGRAM_COPY = {
     'disco-ball': [245, 291], 'gold-squiggle': [446, 46]
   };
   // card-corner and wide-screen margin decorations (rotated, never the same twice in a row)
-  var CORNER_DECOS = ['holly', 'gold-ribbon', 'black-bow'];
-  var MARGIN_DECOS = ['gift-cream', 'bottle', 'gift-black', 'candle', 'champagne-glasses', 'gift-red', 'red-ornament'];
+  var CORNER_DECOS = ['holly', 'gold-ribbon', 'red-ornament', 'black-bow'];
+  var MARGIN_DECOS = ['champagne-glasses', 'gift-cream', 'bottle', 'gift-black', 'christmas-tree', 'candle', 'holly'];
 
   var lastDeco = '';
   function pick(list, i) {
@@ -114,15 +120,46 @@ var PROGRAM_COPY = {
     '</svg>';
 
   /* ---------------------------------------------------------------- render */
+  function hasTime(item) {
+    return SHOW_ITEM_TIMES && item.time != null && String(item.time).trim() !== '';
+  }
+
+  function header(part, key, gi) {
+    var head = el('header', 'act__head act__head--' + (part.style || 'main') + (gi % 2 ? ' act__head--flip' : ''));
+    if (part.style === 'quiet') {
+      var dot = el('span', 'act__dot');
+      dot.setAttribute('aria-hidden', 'true');
+      head.appendChild(dot);
+    } else if (part.marker) {
+      head.appendChild(deco(part.marker, 'act__marker act__marker--' + part.marker));
+    }
+    var text = el('div', 'act__text');
+    var h = el('h3', 'act__title', part.title || key);
+    h.id = 'part-title-' + gi;
+    text.appendChild(h);
+    if (part.style !== 'quiet') text.appendChild(deco('gold-squiggle', 'act__squiggle'));
+    if (part.note) text.appendChild(el('p', 'act__badge', part.note));
+    head.appendChild(text);
+    if (part.deco) head.appendChild(deco(part.deco, 'act__deco act__deco--' + part.deco));
+    return head;
+  }
+
+  function subItems(items) {
+    var long = items.length > 3 || items.some(function (t) { return String(t).length > 26; });
+    var ul = el('ul', long ? 'p-sublist' : 'p-chips');
+    items.forEach(function (t) { ul.appendChild(el('li', null, t)); });
+    return ul;
+  }
+
   function render() {
     var timeline = $('#programTimeline');
     if (!timeline) return;
 
-    // group by act, keeping order
+    // group consecutive cards by part, keeping order
     var groups = [];
     PROGRAM.forEach(function (item, idx) {
       var g = groups[groups.length - 1];
-      if (!g || g.act !== item.act) { g = { act: item.act, items: [] }; groups.push(g); }
+      if (!g || g.part !== item.part) { g = { part: item.part, items: [] }; groups.push(g); }
       g.items.push({ data: item, index: idx });
     });
 
@@ -131,32 +168,20 @@ var PROGRAM_COPY = {
     var frag = doc.createDocumentFragment();
 
     groups.forEach(function (g, gi) {
-      var act = ACTS[g.act] || { name: 'Act ' + g.act };
-      var section = el('section', 'act');
-      section.setAttribute('aria-labelledby', 'act-title-' + gi);
-      section.dataset.act = g.act;
+      var part = PARTS[g.part] || { title: g.part, style: 'main' };
+      var section = el('section', 'act act--' + (part.style || 'main'));
+      section.setAttribute('aria-labelledby', 'part-title-' + gi);
+      section.appendChild(header(part, g.part, gi));
 
-      // ---- act header
-      var head = el('header', 'act__head' + (gi % 2 ? ' act__head--flip' : ''));
-      if (act.marker) head.appendChild(deco(act.marker, 'act__marker act__marker--' + act.marker));
-      var text = el('div', 'act__text');
-      text.appendChild(el('span', 'act__num', 'Act ' + (ROMAN[g.act] || g.act)));
-      var h = el('h3', 'act__title', act.name);
-      h.id = 'act-title-' + gi;
-      text.appendChild(h);
-      text.appendChild(deco('gold-squiggle', 'act__squiggle'));
-      head.appendChild(text);
-      if (act.deco) head.appendChild(deco(act.deco, 'act__deco act__deco--' + act.deco));
-      section.appendChild(head);
-
-      // ---- items
       var list = el('ol', 'act__list');
       g.items.forEach(function (entry) {
         var item = entry.data;
         var isFinale = entry.index === PROGRAM.length - 1;
-        var isRaffle = /raffle/i.test(item.title);
+        var isRaffle = /raffle/i.test(item.title + ' ' + (item.segment || ''));
+        var isQuiet = part.style === 'quiet';
+        var hasItems = item.items && item.items.length;
         var li = el('li', 'p-item ' + (side % 2 ? 'p-item--right' : 'p-item--left') +
-          (isRaffle ? ' p-item--raffle' : '') + (isFinale ? ' p-item--finale' : ''));
+          (isRaffle ? ' p-item--raffle' : '') + (isFinale ? ' p-item--finale' : '') + (isQuiet ? ' p-item--quiet' : ''));
         side++;
 
         var bulb = el('span', 'p-bulb');
@@ -165,16 +190,18 @@ var PROGRAM_COPY = {
         li.appendChild(bulb);
 
         var card = el('div', 'p-card');
-        // a small corner decoration on every third regular card
-        if (!isFinale && !isRaffle && cardCount % 3 === 1) {
+        // a small corner decoration on every other regular card (not on long lists)
+        if (!isFinale && !isRaffle && !isQuiet && !(hasItems && item.items.length > 3) && cardCount % 2 === 1) {
           card.classList.add('p-card--deco');
           card.appendChild(deco(pick(CORNER_DECOS, cardCount), 'p-card__corner'));
         }
-        if (item.time && String(item.time).trim()) card.appendChild(el('span', 'p-time', item.time));
+        if (hasTime(item)) card.appendChild(el('span', 'p-time', item.time));
         var title = el('p', 'p-title');
         if (isRaffle) title.insertAdjacentHTML('afterbegin', TICKET_SVG);
         title.appendChild(doc.createTextNode(item.title));
         card.appendChild(title);
+        if (item.segment) card.appendChild(el('p', 'p-segment', item.segment));
+        if (hasItems) card.appendChild(subItems(item.items));
         if (isFinale) {
           card.appendChild(deco('disco-ball', 'p-card__disco'));
           var sp = el('span', 'p-card__sparkles');
@@ -184,8 +211,8 @@ var PROGRAM_COPY = {
         }
         li.appendChild(card);
 
-        // wide screens: an occasional decoration in the empty half
-        if (!isFinale && cardCount % 4 === 2) {
+        // wide screens: a decoration in the empty half of every other row
+        if (!isFinale && cardCount % 2 === 0) {
           li.appendChild(deco(pick(MARGIN_DECOS, cardCount), 'p-margin'));
         }
         cardCount++;

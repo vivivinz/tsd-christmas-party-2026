@@ -16,10 +16,12 @@ Static, mobile-first invitation site (plain HTML/CSS/JS, no build step).
 ## Editing
 
 - **Invitation text:** edit the `CONTENT` object at the top of `script.js`.
-- **Program:** edit the `PROGRAM` array at the top of `program.js`, one line per item:
-  `{ time: '5:00 – 5:30 PM', title: 'Registration', act: 1 }`. An empty `time` hides the gold pill.
-  Titles containing "Raffle" get the ticket icon automatically, and the last item is styled as the finale.
-  Act names and the Christmas element used for each act header are in `ACTS`.
+- **Program:** edit the `PROGRAM` array at the top of `program.js`, one entry per card:
+  `{ part: 'program', time: '', title: 'Power On!', segment: 'Program Proper: 1st Band Set' }`.
+  `part` is `'before'` (Before the Program) or `'program'` (Program Proper). Add `items: [...]` for
+  sub-items, which show as a list when long and as chips when short. An empty `time` hides the pill;
+  `SHOW_ITEM_TIMES = false` hides them all. The header texts (e.g. "6:00 PM Onwards") are in `PARTS`.
+  A title or segment containing "Raffle" gets the ticket icon, and the last card is the finale.
 - **Link-preview text and image:** the `<head>` of `index.html`. `og:url` and `og:image` must be absolute
   URLs: they currently point to `https://vivivinz.github.io/tsd-christmas-party-2026/`. Change them if you
   publish elsewhere.
