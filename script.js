@@ -194,7 +194,12 @@
     if (reduceMotion) return;
     var layer = $('#confetti');
     if (!layer || !layer.animate) return;
-    var colors = ['#d1a01f', '#e8c25a', '#f3dd94', '#b8860b', '#fff1c1', '#c9a227'];
+    // blue theme (from the CSS palette) with white, silver and a little gold
+    var cs = getComputedStyle(doc.documentElement);
+    var css = function (v, fb) { return (cs.getPropertyValue(v) || '').trim() || fb; };
+    var colors = [css('--accent', '#1F4FD1'), css('--accent-glow', '#7FB2FF'), '#ffffff',
+      css('--accent', '#1F4FD1'), css('--silver', '#c3cbd8'), css('--accent-deep', '#0B2A72'),
+      '#ffffff', css('--accent-glow', '#7FB2FF'), css('--gold', '#d1a01f')];
     var count = window.innerWidth < 500 ? 46 : 64;
     var frag = doc.createDocumentFragment();
     for (var i = 0; i < count; i++) {
@@ -203,6 +208,7 @@
       p.style.width = w + 'px';
       p.style.height = h + 'px';
       p.style.background = colors[i % colors.length];
+      if (colors[i % colors.length] === '#ffffff') p.style.boxShadow = '0 0 0 1px rgba(31,79,209,.25)';
       frag.appendChild(p);
       var angle = (-90 + (Math.random() - 0.5) * 150) * Math.PI / 180;
       var dist = 90 + Math.random() * Math.min(260, window.innerWidth * 0.55);
@@ -265,7 +271,7 @@
       setTimeout(function () { flap.style.zIndex = '1'; }, 470); // edge-on → tuck behind the card
       return wait(620);
     }).then(function () {
-      // 3. card slides out + gold confetti
+      // 3. card slides out + confetti
       card.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-58%)' }],
         { duration: 1050, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'forwards' });
       var r = env.getBoundingClientRect();
@@ -320,8 +326,18 @@
   /* =====================================================================
      INIT
      ===================================================================== */
+  // browser theme colour follows the --accent palette variable
+  function syncThemeColor() {
+    try {
+      var c = getComputedStyle(doc.documentElement).getPropertyValue('--accent').trim();
+      var m = doc.querySelector('meta[name="theme-color"]');
+      if (c && m) m.setAttribute('content', c);
+    } catch (e) { /* ignore */ }
+  }
+
   function init() {
     fillCopy();
+    syncThemeColor();
     Music.init();
 
     var cover = $('#cover');

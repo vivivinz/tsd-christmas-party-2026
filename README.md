@@ -22,6 +22,11 @@ Static, mobile-first invitation site (plain HTML/CSS/JS, no build step).
   sub-items, which show as a list when long and as chips when short. An empty `time` hides the pill;
   `SHOW_ITEM_TIMES = false` hides them all. The header texts (e.g. "6:00 PM Onwards") are in `PARTS`.
   A title or segment containing "Raffle" gets the ticket icon, and the last card is the finale.
+- **Colours:** the main accent (blue) is set by `--accent`, `--accent-deep` and `--accent-glow` at the top of
+  `styles.css`. Everything drawn in code follows them; the PNG artwork keeps its own colours.
+- **Ka-Voice:** its spelling is the `KA_VOICE` constant in `program.js`; it is shown in bold wherever it appears.
+- **Program times:** the estimated times are stored in `PROGRAM`, but `SHOW_PROGRAM_TIMES = false` hides them so only
+  the Mass time and "6:00 PM Onwards" show.
 - **Link-preview text and image:** the `<head>` of `index.html`. `og:url` and `og:image` must be absolute
   URLs: they currently point to `https://vivivinz.github.io/tsd-christmas-party-2026/`. Change them if you
   publish elsewhere.
