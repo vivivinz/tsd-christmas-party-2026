@@ -326,10 +326,10 @@
   /* =====================================================================
      INIT
      ===================================================================== */
-  // browser theme colour follows the --accent palette variable
+  // browser theme colour follows the --backdrop palette variable
   function syncThemeColor() {
     try {
-      var c = getComputedStyle(doc.documentElement).getPropertyValue('--accent').trim();
+      var c = getComputedStyle(doc.documentElement).getPropertyValue('--backdrop').trim();
       var m = doc.querySelector('meta[name="theme-color"]');
       if (c && m) m.setAttribute('content', c);
     } catch (e) { /* ignore */ }

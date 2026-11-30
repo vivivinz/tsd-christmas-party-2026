@@ -340,7 +340,7 @@ var PROGRAM_COPY = {
       var round = Math.random() < 0.55;
       // mostly blue / white / silver, a little gold
       var r = Math.random();
-      var tone = r < 0.3 ? '' : r < 0.5 ? 'sn-glow' : r < 0.7 ? 'sn-white' : r < 0.9 ? 'sn-silver' : 'sn-gold';
+      var tone = r < 0.15 ? '' : r < 0.45 ? 'sn-glow' : r < 0.75 ? 'sn-white' : r < 0.92 ? 'sn-silver' : 'sn-gold';
       html += '<i class="' + tone + '" style="left:' + left + '%;width:' + size + 'px;height:' + (round ? size : (size * 0.55).toFixed(1)) +
         'px;animation-duration:' + dur + 's;animation-delay:' + delay + 's;--drift:' + drift + 'px;' +
         (round ? 'border-radius:50%;' : '') + '"></i>';
