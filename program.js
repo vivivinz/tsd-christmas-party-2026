@@ -85,12 +85,14 @@ var PARTS = {
 var PLAYFUL_SEGMENTS = ['Games'];
 
 /* ATTIRE ("Wired in Blue"): shown after the timeline, before the closing.
-   Edit the swatch labels / colours here. */
+   Edit the swatch labels / colours here. Only the labels are shown on the
+   page; the colour codes are used for the bulbs and never displayed. */
 var ATTIRE = {
   title: 'Wired in Blue',
   line: 'Attire: come dressed in shades of dark blue and blue.',
+  examplesLabel: 'Examples:',
   swatches: [
-    { label: 'Navy / Dark Blue', color: '#0B2A72' },
+    { label: 'Navy Blue',        color: '#0B2A72' },
     { label: 'Royal Blue',       color: '#1F4FD1' },
     { label: 'Cobalt Blue',      color: '#3B78E7' },
     { label: 'Sky Blue',         color: '#7FB2FF' }
@@ -350,6 +352,7 @@ var PROGRAM_COPY = {
     head.appendChild(squiggle('attire__squiggle'));
     head.appendChild(el('p', 'attire__line', ATTIRE.line));
     box.appendChild(head);
+    if (ATTIRE.examplesLabel) box.appendChild(el('p', 'attire__examples', ATTIRE.examplesLabel));
 
     var string = el('div', 'attire__string');
     string.insertAdjacentHTML('beforeend',
@@ -373,7 +376,6 @@ var PROGRAM_COPY = {
       bulb.appendChild(el('i', 'attire__glass'));
       li.appendChild(bulb);
       li.appendChild(el('span', 'attire__name', sw.label));
-      li.appendChild(el('span', 'attire__hex', String(sw.color).toUpperCase()));
       list.appendChild(li);
     });
     string.appendChild(list);

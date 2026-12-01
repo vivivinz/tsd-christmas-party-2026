@@ -646,7 +646,19 @@
 .attire.is-in .attire__title,
 .attire.is-in .attire__line { opacity: 1; translate: 0 0; }
 
-.attire__string { position: relative; margin-top: 22px; }
+.attire__examples {
+  margin: 22px 0 0;
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent-glow);
+  opacity: 0;
+  transition: opacity .7s ease .3s;
+}
+.attire.is-in .attire__examples { opacity: 1; }
+.attire__string { position: relative; margin-top: 12px; }
 .attire__wire {
   position: absolute;
   left: 0; top: 0;
@@ -719,13 +731,6 @@
   font-size: 13.5px;
   line-height: 1.25;
   color: var(--on-backdrop);
-}
-.attire__hex {
-  margin-top: 2px;
-  font-family: var(--f-body);
-  font-size: 12px;
-  letter-spacing: .06em;
-  color: var(--on-backdrop-soft);
 }
 
 /* -------------------------------------------------------------- closing */
