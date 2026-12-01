@@ -250,8 +250,32 @@
     var flap = $('.envelope__flap');
     var card = $('.envelope__card');
     var crack = $('.seal-crack path');
+    var shadeFront = $('.flap-shade--front');
+    var shadeBack = $('.flap-shade--back');
     var env = $('#openBtn');
     var persp = 'perspective(' + Math.round(env.offsetWidth * 2.6) + 'px) ';
+
+    /* One timeline (ms from the tap). Every step is a WAAPI animation with a
+       delay on the same document timeline, so they stay in sync even when
+       frames are dropped; nothing is chained with setTimeout. */
+    var T = {
+      crack: 110,    // seal crack starts drawing
+      flip: 420,     // flap starts lifting
+      half1: 420,    // 0 → 90deg (edge-on)
+      half2: 480,    // 90 → 180deg, incl. a small paper settle at the end
+      card: 940,     // card starts sliding (flap ≈ 120deg)
+      confetti: 1200,
+      scene: 2450    // hand over to the opened scene
+    };
+    var mid = T.flip + T.half1;
+    var finished = function (a) {
+      return a.finished || new Promise(function (res) { a.onfinish = res; });
+    };
+    var at = function (ms) { // timeline marker (no visual effect)
+      return finished(env.animate([{ opacity: 1 }, { opacity: 1 }], { delay: ms, duration: 1 }));
+    };
+
+    env.classList.add('is-animating'); // will-change on flap + card, only while opening
 
     // 1. press + crack the seal
     body.animate([{ transform: 'scale(1)' }, { transform: 'scale(.975)' }, { transform: 'scale(1)' }],
@@ -260,25 +284,43 @@
     try { len = crack.getTotalLength(); } catch (e) { /* ignore */ }
     crack.style.strokeDasharray = len;
     crack.animate([{ strokeDashoffset: len, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }],
-      { duration: 240, delay: 110, easing: 'ease-in', fill: 'forwards' });
+      { delay: T.crack, duration: 240, easing: 'ease-in', fill: 'forwards' });
+    crack.animate([{ opacity: 1 }, { opacity: 0 }],
+      { delay: T.flip, duration: 200, fill: 'forwards' });
 
-    wait(420).then(function () {
-      // 2. flap opens in 3D (carrying the top half of the seal)
-      crack.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
-      flap.animate([
-        { transform: persp + 'rotateX(0deg)' },
-        { transform: persp + 'rotateX(180deg)' }
-      ], { duration: 900, easing: 'cubic-bezier(.5,.05,.25,1)', fill: 'forwards' });
-      setTimeout(function () { flap.style.zIndex = '1'; }, 470); // edge-on → tuck behind the card
-      return wait(620);
-    }).then(function () {
-      // 3. card slides out + confetti
-      card.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-58%)' }],
-        { duration: 1050, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'forwards' });
+    // 2. flap: two halves on the same element (perspective stays inside the flap's own transform)
+    var flip1 = flap.animate([
+      { transform: persp + 'rotateX(0deg)' },
+      { transform: persp + 'rotateX(90deg)' }
+    ], { delay: T.flip, duration: T.half1, easing: 'cubic-bezier(.45,0,.75,.4)', fill: 'forwards' });
+    flap.animate([
+      { transform: persp + 'rotateX(90deg)', easing: 'cubic-bezier(.25,.6,.35,1)' },
+      { transform: persp + 'rotateX(180deg)', offset: 0.7, easing: 'ease-in-out' },
+      { transform: persp + 'rotateX(176deg)', offset: 0.85, easing: 'ease-in-out' },
+      { transform: persp + 'rotateX(180deg)' }
+    ], { delay: mid, duration: T.half2, fill: 'forwards' });
+    // shading: front darkens towards edge-on, back lightens as it comes down
+    shadeFront.animate([{ opacity: 0 }, { opacity: 0.35 }],
+      { delay: T.flip, duration: T.half1, easing: 'cubic-bezier(.45,0,.75,.4)', fill: 'forwards' });
+    shadeBack.animate([{ opacity: 0.35 }, { opacity: 0 }],
+      { delay: mid, duration: T.half2 * 0.7, easing: 'cubic-bezier(.25,.6,.35,1)', fill: 'both' });
+    // edge-on (invisible) → tuck the flap behind the card exactly here
+    finished(flip1).then(function () { flap.style.zIndex = '1'; });
+
+    // 3. card slides out (overlaps the end of the flip), slight overshoot, bottom stays in the pocket
+    var slide = card.animate([
+      { transform: 'translateY(0)', easing: 'cubic-bezier(.2,.75,.25,1)' },
+      { transform: 'translateY(-52%)', offset: 0.8, easing: 'ease-in-out' },
+      { transform: 'translateY(-50%)' }
+    ], { delay: T.card, duration: 1050, fill: 'forwards' });
+
+    // 4. confetti, then the opened scene
+    at(T.confetti).then(function () {
       var r = env.getBoundingClientRect();
-      setTimeout(function () { confettiBurst(r.left + r.width / 2, r.top + r.height * 0.05); }, 260);
-      return wait(1500);
-    }).then(showScene);
+      confettiBurst(r.left + r.width / 2, r.top + r.height * 0.05);
+    });
+    finished(slide).then(function () { env.classList.remove('is-animating'); });
+    at(T.scene).then(showScene);
   }
 
   function showScene() {

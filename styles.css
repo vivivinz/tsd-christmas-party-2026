@@ -173,11 +173,15 @@ img { display: block; max-width: none; user-select: none; -webkit-user-drag: non
   position: absolute; inset: 0;
   filter: drop-shadow(0 0 calc(4 * var(--u)) rgba(127, 178, 255, .28)) drop-shadow(0 calc(1.6 * var(--u)) calc(2.2 * var(--u)) rgba(0, 0, 0, .45));
 }
+.envelope {
+  --env-inside: #2a2a2e;   /* inside of the envelope: back panel top = flap back face at the hinge */
+}
+/* back panel meets the hinge exactly: full width, flush with the top, square top corners */
 .envelope__back {
   position: absolute;
-  inset: 1.2% .8% .8%;
-  border-radius: calc(.8 * var(--u));
-  background: linear-gradient(#232327, #313136);
+  top: 0; left: 0; right: 0; bottom: .8%;
+  border-radius: 0 0 calc(.8 * var(--u)) calc(.8 * var(--u));
+  background: linear-gradient(var(--env-inside), #313136);
 }
 .envelope__card {
   position: absolute;
@@ -215,17 +219,35 @@ img { display: block; max-width: none; user-select: none; -webkit-user-drag: non
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
 }
+.envelope.is-animating .envelope__flap,
+.envelope.is-animating .envelope__card { will-change: transform; }
 .flap-face {
   position: absolute; inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 .flap-face--front { background: url("assets/envelope-flap.webp") 0 0 / 100% 100% no-repeat; }
+/* inside of the flap. It starts 2px above the flap box, so once flipped it
+   reaches 2px past the hinge into the body: no seam can open at the hinge.
+   Its hinge band uses the same colour as the top of .envelope__back. */
 .flap-face--back {
+  top: -2px;
   transform: rotateX(180deg);
-  background: linear-gradient(to top, #2a2a2e, #3a3a3f 70%, #404046);
+  background: linear-gradient(to top, var(--env-inside), #3a3a3f 70%, #404046);
   clip-path: polygon(0 100%, 100% 100%, 100% 91.5%, 50% 13.4%, 0 91.2%);
 }
+/* shading overlays: only their opacity is animated */
+.flap-shade {
+  position: absolute; inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.flap-shade--front {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .55), #000);
+  -webkit-mask: url("assets/envelope-flap.webp") 0 0 / 100% 100% no-repeat;
+  mask: url("assets/envelope-flap.webp") 0 0 / 100% 100% no-repeat;
+}
+.flap-shade--back { background: #000; }
 .envelope__script {
   position: absolute;
   left: 0; right: 0;
