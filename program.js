@@ -26,37 +26,45 @@ var KA_VOICE = 'Ka-Voice';
    people:  optional speakers, [{ name: '...', role: '...' }]
             (role '' = no role line)
    note:    optional closing line inside the card
-   items:   optional sub-items, shown as a list (long) or chips (short)
+   items:   optional sub-items, shown as a list (long) or chips (short);
+            on a card that also has people they join the people list
+   sections: optional mini-blocks, [{ label: '...', people: [...] }]
    Titles/segments containing "Raffle" get a gift-ticket icon; the LAST
    card is styled as the finale (disco ball + confetti).
    --------------------------------------------------------------------- */
 var PROGRAM = [
   { part: 'before', time: '3:00 PM', title: 'Blessed Connection',
     segment: 'Mass' },
+  { part: 'before', time: '4:00 PM', title: 'Plug In & Play',
+    segment: 'Games' },
   { part: 'program', time: '6:00 PM', title: 'Power On!',
     segment: 'Program Proper: 1st Band Set' },
   { part: 'program', time: '6:30 PM', title: 'Energizing the Night',
     segment: 'Opening Remarks',
-    people: [
-      { name: 'Engr. Mayorico C. Lara', role: 'TSD Manager' }
-    ] },
+    people: [ { name: 'Engr. Mayorico C. Lara', role: 'TSD Manager' } ] },
   { part: 'program', time: '6:40 PM', title: 'Empowering Messages',
-    segment: '',
+    segment: 'Messages',
     people: [
       { name: 'Engr. Octavious M. Mendoza', role: 'BATELEC II - General Manager' },
       { name: 'Dir. Alma Macala Mendoza',   role: 'BATELEC II - Director, Lipa District' },
       { name: 'Sir Greggy Rizzi Marinay',   role: 'BEA President' },
       { name: 'Engr. Arvin Barbosa',        role: 'BATELEC II - Assistant General Manager' },
-      { name: 'Board of Directors',         role: '' },
-      { name: 'Inspirational messages from all TSD Engineers', role: '' }
-    ] },
-  { part: 'program', time: '7:20 PM', title: 'Recharge & Refuel',
+      { name: 'Board of Directors',         role: '' }
+    ],
+    items: ['Inspirational messages from all TSD Engineers'] },
+  { part: 'program', time: '7:20 PM', title: 'Re-energize & Refuel',
     segment: 'Dinner Time with 2nd Band Set' },
-  { part: 'program', time: '8:00 PM', title: 'Powered by Passion',
-    segment: KA_VOICE,
-    items: ['Presentation of Judges', 'The Contest'] },
-  { part: 'program', time: '9:00 PM', title: 'The Gift Circuit',
-    segment: 'Monito/Monita Gift Giving' },
+  { part: 'program', time: '8:00 PM', title: KA_VOICE + ' Looks Familiar',
+    segment: KA_VOICE + ' Contest',
+    sections: [
+      { label: 'Presentation of Judges', people: [
+        { name: 'Sir Ronnie Saludo',         role: 'Liaison Officer' },
+        { name: 'Mr. Emerick Garilao',       role: 'Taysan Unit Head' },
+        { name: 'Mrs. Larize Reyes - Malia', role: 'CAO Rosario Branch Office' }
+      ] }
+    ] },
+  { part: 'program', time: '9:00 PM', title: 'Surprise Surge',
+    segment: 'Surprise Intermission from the TSD Management Team' },
   { part: 'program', time: '9:30 PM', title: 'Stronger Awards',
     segment: 'Awarding and Teaser of the Substation Contest' },
   { part: 'program', time: '10:00 PM', title: 'Power Draw',
@@ -71,6 +79,22 @@ var PARTS = {
   before:  { title: 'Before the Program', style: 'quiet', deco: 'candle' },
   program: { title: 'Program Proper', note: '6:00 PM Onwards', style: 'main',
              marker: 'black-bow', deco: 'gift-red' }
+};
+
+/* Cards whose segment is listed here get the playful look (Games). */
+var PLAYFUL_SEGMENTS = ['Games'];
+
+/* ATTIRE ("Wired in Blue"): shown after the timeline, before the closing.
+   Edit the swatch labels / colours here. */
+var ATTIRE = {
+  title: 'Wired in Blue',
+  line: 'Attire: come dressed in shades of dark blue and blue.',
+  swatches: [
+    { label: 'Navy / Dark Blue', color: '#0B2A72' },
+    { label: 'Royal Blue',       color: '#1F4FD1' },
+    { label: 'Cobalt Blue',      color: '#3B78E7' },
+    { label: 'Sky Blue',         color: '#7FB2FF' }
+  ]
 };
 
 /* Section text */
@@ -243,8 +267,11 @@ var PROGRAM_COPY = {
         var isQuiet = part.style === 'quiet';
         var hasItems = item.items && item.items.length;
         var nPeople = item.people ? item.people.length : 0;
+        var hasSections = item.sections && item.sections.length;
+        var isPlayful = PLAYFUL_SEGMENTS.indexOf(item.segment) !== -1;
         var li = el('li', 'p-item ' + (side % 2 ? 'p-item--right' : 'p-item--left') +
-          (isRaffle ? ' p-item--raffle' : '') + (isFinale ? ' p-item--finale' : '') + (isQuiet ? ' p-item--quiet' : ''));
+          (isRaffle ? ' p-item--raffle' : '') + (isFinale ? ' p-item--finale' : '') +
+          (isQuiet && !isPlayful ? ' p-item--quiet' : '') + (isPlayful ? ' p-item--playful' : ''));
         side++;
 
         var bulb = el('span', 'p-bulb');
@@ -254,7 +281,10 @@ var PROGRAM_COPY = {
 
         var card = el('div', 'p-card');
         // a small corner decoration on every other regular card (not on long lists)
-        if (!isFinale && !isRaffle && !isQuiet && !(hasItems && item.items.length > 3) && nPeople < 3 && cardCount % 2 === 1) {
+        if (isPlayful) {
+          card.classList.add('p-card--deco', 'p-card--playful');
+          card.appendChild(deco('red-ornament', 'p-card__corner p-card__corner--ornament'));
+        } else if (!isFinale && !isRaffle && !isQuiet && !hasSections && !(hasItems && item.items.length > 3) && nPeople < 3 && cardCount % 2 === 1) {
           card.classList.add('p-card--deco');
           card.appendChild(deco(pick(CORNER_DECOS, cardCount), 'p-card__corner'));
         }
@@ -264,8 +294,21 @@ var PROGRAM_COPY = {
         title.appendChild(doc.createTextNode(item.title));
         card.appendChild(title);
         if (item.segment) card.appendChild(el('p', 'p-segment', item.segment));
-        if (nPeople) card.appendChild(people(item.people));
-        if (hasItems) card.appendChild(subItems(item.items));
+        if (nPeople) {
+          // extra items on a people card join the list, styled like the names
+          var rows = item.people.concat(hasItems ? item.items.map(function (t) { return { name: t, role: '' }; }) : []);
+          card.appendChild(people(rows));
+        } else if (hasItems) {
+          card.appendChild(subItems(item.items));
+        }
+        if (hasSections) {
+          item.sections.forEach(function (sec) {
+            var box = el('div', 'p-section');
+            if (sec.label) box.appendChild(el('p', 'p-section__label', sec.label));
+            if (sec.people && sec.people.length) box.appendChild(people(sec.people));
+            card.appendChild(box);
+          });
+        }
         if (item.note) card.appendChild(el('p', 'p-note', item.note));
         if (isFinale) {
           card.appendChild(deco('disco-ball', 'p-card__disco'));
@@ -290,6 +333,53 @@ var PROGRAM_COPY = {
     timeline.appendChild(frag);
   }
 
+  /* ------------------------------------------------------------ attire */
+  function hexToRgb(h) {
+    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(h).trim());
+    return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [127, 178, 255];
+  }
+  function renderAttire() {
+    var box = $('#attire');
+    if (!box || !ATTIRE || !ATTIRE.swatches) return;
+
+    var head = el('header', 'attire__head');
+    head.appendChild(deco('holly', 'attire__holly'));
+    var h = el('h3', 'attire__title', ATTIRE.title);
+    h.id = 'attireTitle';
+    head.appendChild(h);
+    head.appendChild(squiggle('attire__squiggle'));
+    head.appendChild(el('p', 'attire__line', ATTIRE.line));
+    box.appendChild(head);
+
+    var string = el('div', 'attire__string');
+    string.insertAdjacentHTML('beforeend',
+      '<svg class="attire__wire" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M0 6 Q200 46 400 6"/></svg>');
+    var list = el('ul', 'attire__swatches');
+    var n = ATTIRE.swatches.length;
+    ATTIRE.swatches.forEach(function (sw, i) {
+      // where the drooping wire is above this bulb (quadratic curve, 40px tall)
+      var t = (i + 0.5) / n;
+      var y = 6 * (1 - t) * (1 - t) + 2 * 46 * t * (1 - t) + 6 * t * t;
+      var rgb = hexToRgb(sw.color);
+      var glow = 'rgba(' + rgb.map(function (c) { return Math.round(c + (255 - c) * 0.45); }).join(',') + ',.7)';
+      var li = el('li', 'attire__swatch');
+      li.style.setProperty('--c', sw.color);
+      li.style.setProperty('--glow', glow);
+      li.style.setProperty('--drop', y.toFixed(1) + 'px');
+      li.style.setProperty('--i', i);
+      var bulb = el('span', 'attire__bulb');
+      bulb.setAttribute('aria-hidden', 'true');
+      bulb.appendChild(el('i', 'attire__glass'));
+      li.appendChild(bulb);
+      li.appendChild(el('span', 'attire__name', sw.label));
+      li.appendChild(el('span', 'attire__hex', String(sw.color).toUpperCase()));
+      list.appendChild(li);
+    });
+    string.appendChild(list);
+    box.appendChild(string);
+  }
+
   function fillCopy() {
     doc.querySelectorAll('[data-program-copy]').forEach(function (e) {
       var v = PROGRAM_COPY[e.getAttribute('data-program-copy')];
@@ -309,7 +399,7 @@ var PROGRAM_COPY = {
   }
 
   function observe() {
-    var items = doc.querySelectorAll('.p-item, .act__head');
+    var items = doc.querySelectorAll('.p-item, .act__head, .attire');
     if (!('IntersectionObserver' in window)) {
       items.forEach(function (i) { i.classList.add('is-lit', 'is-in'); });
       return;
@@ -405,6 +495,7 @@ var PROGRAM_COPY = {
   function init() {
     fillCopy();
     render();
+    renderAttire();
     emphasizeKaVoice(doc.body);
     makeSnow();
     observe();

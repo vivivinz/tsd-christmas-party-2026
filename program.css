@@ -485,6 +485,38 @@
   color: var(--accent-deep);
 }
 
+/* mini-sections inside a card (e.g. Presentation of Judges) */
+.p-section { margin-top: 12px; text-align: left; }
+.p-section__label {
+  margin: 0 0 6px;
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.p-section .p-people { margin-top: 0; }
+
+/* Games: a more playful card in the calm "before" part */
+.p-card--playful {
+  background: linear-gradient(160deg, #ffffff 0%, #eef4ff 70%, #e2ecff 100%);
+  border-color: var(--accent-line);
+  overflow: visible;
+}
+.p-card--playful::before {           /* festive stripe along the top */
+  content: "";
+  position: absolute;
+  left: 10px; right: 10px; top: -1px;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 14px, #fff 14px 20px, #c8262c 20px 34px, #fff 34px 40px, #2f8a4a 40px 54px, #fff 54px 60px);
+}
+.p-card--playful .p-segment { font-weight: 700; color: var(--accent); }
+.p-card__corner--ornament { width: 30px; right: 8px; top: -10px; rotate: 6deg; }
+.p-item--playful .p-bulb__glass::after { background: radial-gradient(circle at 40% 34%, #fff 0, #fff 20%, #ff9c9c 50%, #c8262c 100%); }
+.p-item--playful .p-bulb::after { background: radial-gradient(circle, rgba(255, 120, 120, .5) 0, rgba(255, 120, 120, .15) 36%, rgba(255, 120, 120, 0) 68%); }
+
 /* Mass: calmer card + soft warm-white light */
 .p-item--quiet .p-card {
   background: #eef2fb;
@@ -569,6 +601,132 @@
 .p-item--finale.is-lit .p-card__sparkles i { animation: twinkle 2.4s ease-in-out infinite; }
 .p-item--finale.is-lit .p-card__sparkles i:nth-child(2) { animation-delay: .8s; }
 .p-item--finale.is-lit .p-card__sparkles i:nth-child(3) { animation-delay: 1.5s; }
+
+/* --------------------------------------------- attire: "Wired in Blue" */
+.attire {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 64px auto 0;
+  padding: 0 16px;
+  text-align: center;
+}
+.attire__head { position: relative; }
+.attire__holly {
+  display: block;
+  width: 58px; height: auto;
+  margin: 0 auto 2px;
+  opacity: 0;
+  translate: 0 -10px;
+  transition: opacity .7s ease, translate .9s var(--ease-out);
+}
+.attire__title {
+  margin: 0;
+  font-family: var(--f-script);
+  font-weight: 400;
+  font-size: clamp(42px, 12vw, 60px);
+  line-height: 1.05;
+  color: var(--on-backdrop);
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity .7s ease .1s, translate .8s var(--ease-out) .1s;
+}
+.attire__squiggle { width: 120px; margin: 6px auto 0; background: var(--accent-glow); }
+.attire__line {
+  margin: 12px auto 0;
+  max-width: 30ch;
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--on-backdrop-soft);
+  opacity: 0;
+  transition: opacity .7s ease .25s;
+}
+.attire.is-in .attire__holly,
+.attire.is-in .attire__title,
+.attire.is-in .attire__line { opacity: 1; translate: 0 0; }
+
+.attire__string { position: relative; margin-top: 22px; }
+.attire__wire {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 40px;
+  overflow: visible;
+}
+.attire__wire path { fill: none; stroke: #b9c2d4; stroke-width: 2.4; vector-effect: non-scaling-stroke; }
+.attire__swatches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.attire__swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--drop, 10px);
+  opacity: 0;
+  translate: 0 -12px;
+  transition: opacity .6s ease, translate .8s var(--ease-out);
+  transition-delay: calc(.35s + var(--i, 0) * .16s);
+}
+.attire.is-in .attire__swatch { opacity: 1; translate: 0 0; }
+
+.attire__bulb {
+  position: relative;
+  width: 46px;
+  height: 66px;
+  transform-origin: 50% 0;
+}
+.attire__bulb::before {            /* socket */
+  content: "";
+  position: absolute;
+  left: 50%; top: 0;
+  width: 16px; height: 13px;
+  translate: -50% 0;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(90deg, #5d6880, #d3d9e5 55%, #5d6880);
+}
+.attire__bulb::after {             /* glow */
+  content: "";
+  position: absolute;
+  left: 50%; top: 40px;
+  width: 120px; height: 120px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow) 0, transparent 62%);
+  opacity: 0;
+  transition: opacity 1s ease calc(.6s + var(--i, 0) * .16s);
+  pointer-events: none;
+  z-index: -1;
+}
+.attire.is-in .attire__bulb::after { opacity: .8; animation: p-breathe 3.6s ease-in-out calc(2s + var(--i, 0) * .4s) infinite; }
+.attire__glass {
+  position: absolute;
+  left: 50%; top: 11px;
+  width: 42px; height: 54px;
+  translate: -50% 0;
+  border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+  background: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, .95) 0 9%, rgba(255, 255, 255, .25) 22%, var(--c) 48%);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .7), inset -4px -6px 10px rgba(0, 0, 0, .28);
+}
+.attire__name {
+  margin-top: 12px;
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1.25;
+  color: var(--on-backdrop);
+}
+.attire__hex {
+  margin-top: 2px;
+  font-family: var(--f-body);
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--on-backdrop-soft);
+}
 
 /* -------------------------------------------------------------- closing */
 .program__closing {
@@ -741,6 +899,11 @@
   .p-item--finale .p-title { font-size: 40px; }
 
   .program__closing { margin-top: 80px; }
+  .attire { margin-top: 90px; }
+  .attire__swatches { gap: 16px; }
+  .attire__bulb { width: 54px; height: 76px; }
+  .attire__glass { width: 50px; height: 62px; }
+  .attire__name { font-size: 14.5px; }
 }
 
 /* ≥ 1120px: decorations in the side margins */
@@ -773,4 +936,7 @@
   .p-item--finale.is-lit .p-card__sparkles i { animation: none; }
   .p-item--finale .p-card__sparkles i { opacity: 0; }
   .back-float { transition: none; }
+  .attire__holly, .attire__title, .attire__swatch { translate: 0 0 !important; }
+  .attire__swatch { transition-delay: 0s; }
+  .attire.is-in .attire__bulb::after { animation: none; }
 }

@@ -12,6 +12,7 @@
       titleTop: 'TSD',
       titleMain: 'Christmas\nParty 2026',
       script: 'You’re Invited',
+      scriptSub: 'to be our Guest!',
       prompt: 'CLICK TO OPEN'
     },
     card: {
@@ -19,7 +20,7 @@
       venue: 'SLD Events Pavilion',
       address: 'Antipolo Del Norte, Lipa City',
       date: 'December 18, 2026',
-      time: '5:00 PM Onwards',
+      time: '6:00 PM Onwards',
       mapUrl: 'https://maps.app.goo.gl/RPTJfF8uCEnWGuTv6?g_st=ic'
     },
     label: {

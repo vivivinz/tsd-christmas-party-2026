@@ -229,15 +229,16 @@ img { display: block; max-width: none; user-select: none; -webkit-user-drag: non
 .envelope__script {
   position: absolute;
   left: 0; right: 0;
-  top: 11%;
+  top: 6%;
   text-align: center;
   font-family: var(--f-script);
-  font-size: calc(8.8 * var(--u));
-  line-height: 1.2;
   color: #fff;
   text-shadow: 0 1px 1px rgba(0, 0, 0, .25);
   white-space: nowrap;
 }
+/* two lines, both kept on the top flap and clear of the wax seal */
+.envelope__script-main { display: block; font-size: calc(8.2 * var(--u)); line-height: 1.08; }
+.envelope__script-sub  { display: block; font-size: calc(5.4 * var(--u)); line-height: 1.1; margin-top: calc(.1 * var(--u)); }
 
 /* idle shimmer on the wax seal */
 .seal-shine {

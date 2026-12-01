@@ -15,12 +15,12 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:tsd-christmas-party-2026@tsd-invite
-DTSTAMP:20261127T000000Z
-DTSTART;TZID=Asia/Manila:20261218T170000
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=Asia/Manila:20261218T180000
 DTEND;TZID=Asia/Manila:20261218T230000
 SUMMARY:TSD Christmas Party 2026
 LOCATION:SLD Events Pavilion\, Antipolo Del Norte\, Lipa City
-DESCRIPTION:STRONGER: Wired for Greatness\, Powered by Passion\n5:00 PM onw
+DESCRIPTION:STRONGER: Wired for Greatness\, Powered by Passion\n6:00 PM onw
  ards\nMap: https://maps.app.goo.gl/RPTJfF8uCEnWGuTv6
 URL:https://maps.app.goo.gl/RPTJfF8uCEnWGuTv6
 BEGIN:VALARM

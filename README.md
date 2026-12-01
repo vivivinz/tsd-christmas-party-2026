@@ -22,6 +22,9 @@ Static, mobile-first invitation site (plain HTML/CSS/JS, no build step).
   sub-items, which show as a list when long and as chips when short. An empty `time` hides the pill;
   `SHOW_ITEM_TIMES = false` hides them all. The header texts (e.g. "6:00 PM Onwards") are in `PARTS`.
   A title or segment containing "Raffle" gets the ticket icon, and the last card is the finale.
+- **Attire swatches:** the `ATTIRE` object in `program.js` (title, line, and the four `{ label, color }` swatches).
+  Cards with a segment listed in `PLAYFUL_SEGMENTS` (Games) get the playful style; `sections` adds labelled
+  mini-blocks of people inside a card (e.g. the Ka-Voice judges).
 - **Colours:** the main accent (blue) is set by `--accent`, `--accent-deep` and `--accent-glow` at the top of
   `styles.css`. Everything drawn in code follows them; the PNG artwork keeps its own colours.
 - **Ka-Voice:** its spelling is the `KA_VOICE` constant in `program.js`; it is shown in bold wherever it appears.
@@ -30,8 +33,8 @@ Static, mobile-first invitation site (plain HTML/CSS/JS, no build step).
 - **Link-preview text and image:** the `<head>` of `index.html`. `og:url` and `og:image` must be absolute
   URLs: they currently point to `https://vivivinz.github.io/tsd-christmas-party-2026/`. Change them if you
   publish elsewhere.
-- **Calendar event:** `assets/tsd-christmas-party-2026.ics` (Dec 18 2026, 5:00–11:00 PM, Asia/Manila).
-  The end time is an assumption because the invite says "5:00 PM Onwards".
+- **Calendar event:** `assets/tsd-christmas-party-2026.ics` (Dec 18 2026, 6:00–11:00 PM, Asia/Manila).
+  The end time is an assumption because the invite says "6:00 PM Onwards".
 - **Music:** replace `assets/christmas.mp3`. Volume and fade-in time are in `CONTENT.music`.
 
 ## Deploy
