@@ -8,15 +8,18 @@ One shared design, one content file per invitation.
 | Path | What it is |
 | --- | --- |
 | `index.html` | Guest invitation page (`/`): `<head>` with link-preview tags, loads the files below |
+| `judges/index.html` | Judges invitation page (`/judges/`): same, plus `noindex`; loads `content/judges.js` |
 | `shared/styles.css` | All styles (cover, opening, opened scene, program timeline, attire, closing) |
 | `shared/script.js` | All behaviour: page markup, envelope opening, confetti, music, lights timeline, attire, `.ics` download |
 | `content/guest.js` | **All guest text**: cover, card, program, people, attire, call time, calendar details |
+| `content/judges.js` | **All judges text**: a copy of the guest content; differences are marked `JUDGES:` |
+| `vercel.json` | `trailingSlash: true`, so `/judges` redirects to `/judges/` |
 | `assets/` | Images (WebP), music, favicon, link-preview image (shared by every page) |
 
 A design or behaviour change goes in `shared/` and applies to every invitation. Text, times, people and
 calendar details go in the page's content file.
 
-## Editing (in `content/guest.js`)
+## Editing (in `content/guest.js` or `content/judges.js`)
 
 - **Start time:** `callTime` (e.g. `'6:00 PM'`). It fills every `{callTime}` placeholder: the opened card
   ("6:00 PM Onwards"), the "Program Proper" header and the calendar start time.
@@ -36,6 +39,15 @@ calendar details go in the page's content file.
 - **Music:** `music` (file, volume, fade-in). The file itself is `assets/christmas.mp3`.
 - **Link-preview text and image:** the `<head>` of `index.html` (preview bots don't run JavaScript, so these
   can't come from the content file). `og:url` and `og:image` must be absolute URLs.
+
+### Judges page extras (`content/judges.js`)
+
+- Cover: `copy.cover.script` + `copy.cover.scriptSub` ("You're Invited" / "to be part of our Judges!").
+  A long second line shrinks slightly on its own so it stays clear of the seal and the disco ball.
+- Ka-Voice card: `badge: 'Your Segment'` and the thank-you `note`.
+- `program.programMode`: `'full'` (default). `'judgesOnly'` (only Ka-Voice + Opening, Messages, Finale)
+  is a TODO and currently falls back to `'full'`.
+- Calendar title: "TSD Christmas Party 2026 (Judges)".
 
 ## Colours
 

@@ -141,8 +141,8 @@
 
     <!-- =========================================================
          3. PROGRAM  ("Wired for Greatness" lights timeline)
-            Self-contained: this <section> + program.css + program.js.
-            The program items/acts are edited at the top of program.js;
+            Rendered by this script (part 3). The program items are edited
+            in the page's content file (/content/*.js);
             the timeline itself is rendered into #programTimeline.
          ========================================================= -->
     <section class="program" id="program" aria-labelledby="programTitle" hidden>
@@ -161,10 +161,10 @@
 
       <div class="timeline" id="programTimeline">
         <div class="timeline__wire" aria-hidden="true"><span class="timeline__fill"></span></div>
-        <!-- part headers + cards are rendered here by program.js -->
+        <!-- part headers + cards are rendered here by part 3 of this script -->
       </div>
 
-      <!-- ATTIRE "Wired in Blue": rendered by program.js from the ATTIRE config -->
+      <!-- ATTIRE "Wired in Blue": rendered by part 3 of this script from the content file -->
       <section class="attire" id="attire" aria-labelledby="attireTitle"></section>
 
       <footer class="program__closing">
@@ -547,6 +547,27 @@
     btn.setAttribute('aria-label', m ? 'Play music' : 'Mute music');
   }
 
+  /* The second cover line (e.g. "to be part of our Judges!") shrinks a little
+     if it is wider than ~56% of the envelope, so it stays clear of the disco
+     ball and the seal. Short lines are left exactly as designed. */
+  function fitCoverScript() {
+    var sub = $('.envelope__script-sub');
+    var env = $('#openBtn');
+    if (!sub || !env || !sub.textContent) return;
+    sub.style.fontSize = '';
+    var probe = doc.createElement('span');
+    probe.textContent = sub.textContent;
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';
+    sub.appendChild(probe);
+    var w = probe.offsetWidth, max = env.offsetWidth * 0.56;
+    sub.removeChild(probe);
+    if (w > max) {
+      var u = env.offsetWidth / 82;                                    // 1 stage unit (envelope is 82u wide)
+      var fs = parseFloat(getComputedStyle(sub).fontSize) / u * (max / w);
+      sub.style.fontSize = 'calc(' + fs.toFixed(3) + ' * var(--u))';
+    }
+  }
+
   /* =====================================================================
      INIT
      ===================================================================== */
@@ -588,12 +609,12 @@
     });
 
     // start the entrance once fonts are ready (or after a short timeout)
-    var go = function () { doc.documentElement.classList.add('is-ready'); };
+    var go = function () { fitCoverScript(); doc.documentElement.classList.add('is-ready'); };
     var fontsReady = doc.fonts && doc.fonts.ready ? doc.fonts.ready : Promise.resolve();
     Promise.race([fontsReady, wait(1200)]).then(go, go);
   }
 
-  // small shared hooks for program.js
+  // small shared hooks for part 3 (program)
   window.TSD = { confettiBurst: confettiBurst, reduceMotion: reduceMotion };
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);

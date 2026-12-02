@@ -784,7 +784,7 @@ img.s-item, .s-item > img { pointer-events: none; }
 
 /* =====================================================================
    PROGRAM: "Wired for Greatness" lights timeline
-   Self-contained: program.css + program.js + <section id="program">.
+   Rendered by /shared/script.js; text comes from the page's content file.
    Uses the fonts/colour tokens defined in styles.css.
    Phone: one column, wire on the left. ≥ 760px: centred wire, cards
    alternate left/right. ≥ 1120px: extra decorations in the side margins.
