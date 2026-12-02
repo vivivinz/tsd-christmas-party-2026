@@ -112,10 +112,10 @@
         { part: 'program', time: '6:40 PM', title: 'Empowering Messages',
           segment: 'Messages',
           people: [
-            { name: 'Engr. Octavious M. Mendoza', role: 'BATELEC II - General Manager' },
+            { name: 'Engr. Octavious M. Mendoza', role: 'Acting General Manager' },
             { name: 'Dir. Alma Macala Mendoza',   role: 'BATELEC II - Director, Lipa District' },
             { name: 'Sir Greggy Rizzi Marinay',   role: 'BEA President' },
-            { name: 'Engr. Arvin Barbosa',        role: 'BATELEC II - Assistant General Manager' },
+            { name: 'Engr. Arvin G. Barbosa',     role: 'OIC - Office of the Assistant General Manager' },
             { name: 'Board of Directors',         role: '' }
           ],
           items: ['Inspirational messages from all TSD Engineers'] },
