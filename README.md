@@ -38,7 +38,7 @@ calendar details go in the page's content file.
   The end time (11:00 PM) is an assumption because the invite says "Onwards".
 - **Music:** `music` (file, volume, fade-in). The file itself is `assets/christmas.mp3`.
 - **Link-preview text and image:** the `<head>` of `index.html` (preview bots don't run JavaScript, so these
-  can't come from the content file). `og:url` and `og:image` must be absolute URLs.
+  can't come from the content file). `og:url` and `og:image` must be absolute URLs (currently https://tsd-christmas-party-2026.vercel.app/).
 
 ### Judges page extras (`content/judges.js`)
 
