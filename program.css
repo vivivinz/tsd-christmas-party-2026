@@ -658,77 +658,93 @@
   transition: opacity .7s ease .3s;
 }
 .attire.is-in .attire__examples { opacity: 1; }
-.attire__string { position: relative; margin-top: 12px; }
-.attire__wire {
-  position: absolute;
-  left: 0; top: 0;
-  width: 100%; height: 40px;
-  overflow: visible;
-}
-.attire__wire path { fill: none; stroke: #b9c2d4; stroke-width: 2.4; vector-effect: non-scaling-stroke; }
-.attire__swatches {
+.attire__shirts {
   list-style: none;
-  margin: 0;
+  margin: 10px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(2, 1fr);   /* phone: 2 x 2 */
+  column-gap: 0;
+  row-gap: 26px;
 }
-.attire__swatch {
+.attire__item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: var(--drop, 10px);
   opacity: 0;
   translate: 0 -12px;
   transition: opacity .6s ease, translate .8s var(--ease-out);
   transition-delay: calc(.35s + var(--i, 0) * .16s);
 }
-.attire.is-in .attire__swatch { opacity: 1; translate: 0 0; }
+.attire.is-in .attire__item { opacity: 1; translate: 0 0; }
 
-.attire__bulb {
+/* each shirt's own short section of wire (sections in a row join up) */
+.attire__seg {
   position: relative;
-  width: 46px;
-  height: 66px;
-  transform-origin: 50% 0;
+  display: block;
+  width: 100%;
+  height: 24px;
 }
-.attire__bulb::before {            /* socket */
-  content: "";
+.attire__wire { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.attire__wire path { fill: none; stroke: #b9c2d4; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.attire__mini {                     /* tiny glowing bulb hanging off the wire */
   position: absolute;
-  left: 50%; top: 0;
-  width: 16px; height: 13px;
-  translate: -50% 0;
-  border-radius: 3px 3px 2px 2px;
-  background: linear-gradient(90deg, #5d6880, #d3d9e5 55%, #5d6880);
-}
-.attire__bulb::after {             /* glow */
-  content: "";
-  position: absolute;
-  left: 50%; top: 40px;
-  width: 120px; height: 120px;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--glow) 0, transparent 62%);
-  opacity: 0;
-  transition: opacity 1s ease calc(.6s + var(--i, 0) * .16s);
-  pointer-events: none;
-  z-index: -1;
-}
-.attire.is-in .attire__bulb::after { opacity: .8; animation: p-breathe 3.6s ease-in-out calc(2s + var(--i, 0) * .4s) infinite; }
-.attire__glass {
-  position: absolute;
-  left: 50%; top: 11px;
-  width: 42px; height: 54px;
+  top: 8px;
+  width: 7px; height: 10px;
   translate: -50% 0;
   border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
-  background: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, .95) 0 9%, rgba(255, 255, 255, .25) 22%, var(--c) 48%);
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .7), inset -4px -6px 10px rgba(0, 0, 0, .28);
+  background: radial-gradient(circle at 40% 34%, #fff 0, #fff 22%, var(--accent-glow) 60%, var(--accent) 100%);
+}
+.attire__mini::before {             /* socket */
+  content: "";
+  position: absolute;
+  left: 50%; top: -3px;
+  width: 4px; height: 4px;
+  translate: -50% 0;
+  border-radius: 1px;
+  background: #b9c2d4;
+}
+.attire__mini::after {              /* glow */
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 34px; height: 34px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-halo) 0, var(--accent-halo-0) 65%);
+  opacity: .8;
+  pointer-events: none;
+}
+.attire.is-in .attire__mini::after { animation: p-breathe 3.4s ease-in-out calc(1.4s + var(--i, 0) * .5s) infinite; }
+.attire__mini--l { left: 10%; }
+.attire__mini--r { left: 90%; }
+
+/* the shirt hangs from a clothespin at the low point of its wire */
+.attire__hang {
+  display: block;
+  width: min(124px, 80%);
+  margin-top: -14px;
+  transform-origin: 50% 2px;
+}
+.attire.is-in .attire__hang { animation: shirt-sway 5s ease-in-out calc(1.4s + var(--i, 0) * .35s) infinite; }
+@keyframes shirt-sway {
+  0%, 100% { rotate: 0deg; }
+  25%      { rotate: 1.6deg; }
+  75%      { rotate: -1.6deg; }
+}
+.attire__shirt {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .28));
 }
 .attire__name {
-  margin-top: 12px;
+  margin-top: 10px;
   font-family: var(--f-body);
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.25;
   color: var(--on-backdrop);
 }
@@ -905,9 +921,8 @@
 
   .program__closing { margin-top: 80px; }
   .attire { margin-top: 90px; }
-  .attire__swatches { gap: 16px; }
-  .attire__bulb { width: 54px; height: 76px; }
-  .attire__glass { width: 50px; height: 62px; }
+  .attire__shirts { grid-template-columns: repeat(4, 1fr); }   /* one row */
+  .attire__hang { width: min(118px, 84%); }
   .attire__name { font-size: 14.5px; }
 }
 
@@ -941,7 +956,7 @@
   .p-item--finale.is-lit .p-card__sparkles i { animation: none; }
   .p-item--finale .p-card__sparkles i { opacity: 0; }
   .back-float { transition: none; }
-  .attire__holly, .attire__title, .attire__swatch { translate: 0 0 !important; }
-  .attire__swatch { transition-delay: 0s; }
-  .attire.is-in .attire__bulb::after { animation: none; }
+  .attire__holly, .attire__title, .attire__item { translate: 0 0 !important; }
+  .attire__item { transition-delay: 0s; }
+  .attire.is-in .attire__hang, .attire.is-in .attire__mini::after { animation: none; }
 }

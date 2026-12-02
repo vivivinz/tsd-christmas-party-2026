@@ -336,10 +336,33 @@ var PROGRAM_COPY = {
   }
 
   /* ------------------------------------------------------------ attire */
-  function hexToRgb(h) {
-    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(h).trim());
-    return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [127, 178, 255];
+  // one short-sleeve polo, filled with var(--c); shading uses black/white overlays (no ids needed)
+  var SHIRT_BODY = 'M45 14 L25 20 Q14 24 5 36 L15 52 L29 45 L29 112 Q60 117 91 112 L91 45 L105 52 L115 36 Q106 24 95 20 L75 14 Q60 22 45 14 Z';
+  var COLLAR_L = 'M45 14 Q52 20 60 24 L52 34 L41 19 Z';
+  var COLLAR_R = 'M75 14 Q68 20 60 24 L68 34 L79 19 Z';
+  function shirtSVG(label) {
+    return '<svg class="attire__shirt" viewBox="0 0 120 120" role="img" aria-label="' + label.replace(/"/g, '&quot;') + ' shirt">' +
+      '<path d="' + SHIRT_BODY + '" fill="none" stroke="rgba(6,14,40,.55)" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="' + SHIRT_BODY + '" style="fill:var(--c)"/>' +
+      // shoulder highlights
+      '<path d="M27 21 Q40 17 46 18 Q44 25 30 29 Z M93 21 Q80 17 74 18 Q76 25 90 29 Z" fill="#fff" opacity=".2"/>' +
+      // side + sleeve + hem folds
+      '<path d="M29 48 Q37 78 31 112 L29 112 Z M91 48 Q83 78 89 112 L91 112 Z M15 52 L29 45 L29 51 L18 56 Z M105 52 L91 45 L91 51 L102 56 Z M29 104 Q60 109 91 104 L91 112 Q60 117 29 112 Z" fill="#000" opacity=".2"/>' +
+      '<path d="M44 66 Q48 86 44 104 M77 62 Q73 82 78 100" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" opacity=".13"/>' +
+      // placket + buttons
+      '<path d="M57 24 L63 24 L63 52 L57 52 Z" fill="#000" opacity=".14"/>' +
+      '<circle cx="60" cy="32" r="1.7" fill="#fff" opacity=".8"/><circle cx="60" cy="41" r="1.7" fill="#fff" opacity=".8"/><circle cx="60" cy="50" r="1.7" fill="#fff" opacity=".8"/>' +
+      // collar
+      '<path d="' + COLLAR_L + ' ' + COLLAR_R + '" style="fill:var(--c)" stroke="rgba(6,14,40,.45)" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<path d="' + COLLAR_L + ' ' + COLLAR_R + '" fill="#fff" opacity=".16"/>' +
+      // light outline on top (keeps the darkest blue visible on a dark backdrop)
+      '<path d="' + SHIRT_BODY + '" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.1" stroke-linejoin="round"/>' +
+      // clothespin
+      '<g class="attire__pin"><rect x="55.5" y="1" width="9" height="17" rx="2" fill="#e8ecf3" stroke="#6d7891" stroke-width="1"/>' +
+      '<path d="M60 2.5 L60 16.5" stroke="#9aa4b8" stroke-width="1"/><circle cx="60" cy="8" r="1.4" fill="#9aa4b8"/></g>' +
+      '</svg>';
   }
+
   function renderAttire() {
     var box = $('#attire');
     if (!box || !ATTIRE || !ATTIRE.swatches) return;
@@ -354,32 +377,24 @@ var PROGRAM_COPY = {
     box.appendChild(head);
     if (ATTIRE.examplesLabel) box.appendChild(el('p', 'attire__examples', ATTIRE.examplesLabel));
 
-    var string = el('div', 'attire__string');
-    string.insertAdjacentHTML('beforeend',
-      '<svg class="attire__wire" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path d="M0 6 Q200 46 400 6"/></svg>');
-    var list = el('ul', 'attire__swatches');
-    var n = ATTIRE.swatches.length;
+    var list = el('ul', 'attire__shirts');
     ATTIRE.swatches.forEach(function (sw, i) {
-      // where the drooping wire is above this bulb (quadratic curve, 40px tall)
-      var t = (i + 0.5) / n;
-      var y = 6 * (1 - t) * (1 - t) + 2 * 46 * t * (1 - t) + 6 * t * t;
-      var rgb = hexToRgb(sw.color);
-      var glow = 'rgba(' + rgb.map(function (c) { return Math.round(c + (255 - c) * 0.45); }).join(',') + ',.7)';
-      var li = el('li', 'attire__swatch');
-      li.style.setProperty('--c', sw.color);
-      li.style.setProperty('--glow', glow);
-      li.style.setProperty('--drop', y.toFixed(1) + 'px');
+      var li = el('li', 'attire__item');
+      li.style.setProperty('--c', sw.color);   // colour is used for drawing only, never shown as text
       li.style.setProperty('--i', i);
-      var bulb = el('span', 'attire__bulb');
-      bulb.setAttribute('aria-hidden', 'true');
-      bulb.appendChild(el('i', 'attire__glass'));
-      li.appendChild(bulb);
+      // its own short drooping section of wire, with two tiny bulbs
+      var seg = el('span', 'attire__seg');
+      seg.setAttribute('aria-hidden', 'true');
+      seg.innerHTML = '<svg class="attire__wire" viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 6 Q50 18 100 6"/></svg>' +
+        '<i class="attire__mini attire__mini--l"></i><i class="attire__mini attire__mini--r"></i>';
+      li.appendChild(seg);
+      var hang = el('span', 'attire__hang');
+      hang.innerHTML = shirtSVG(sw.label);
+      li.appendChild(hang);
       li.appendChild(el('span', 'attire__name', sw.label));
       list.appendChild(li);
     });
-    string.appendChild(list);
-    box.appendChild(string);
+    box.appendChild(list);
   }
 
   function fillCopy() {
