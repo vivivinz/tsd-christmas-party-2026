@@ -117,10 +117,10 @@
           segment: 'Messages',
           people: [
             { name: 'Engr. Octavious M. Mendoza', role: 'Acting General Manager' },
-            { name: 'Dir. Alma Macala Mendoza',   role: 'BATELEC II - Director, Lipa District' },
-            { name: 'Sir Greggy Rizzi Marinay',   role: 'BEA President' },
             { name: 'Engr. Arvin G. Barbosa',     role: 'OIC - Office of the Assistant General Manager' },
-            { name: 'Board of Directors',         role: '' }
+            { name: 'Dir. Alma Macala Mendoza',   role: 'BATELEC II - Director, Lipa District' },
+            { name: 'Board of Directors',         role: '' },
+            { name: 'Sir Greggy Rizzi Marinay',   role: 'BEA President' }
           ],
           items: ['Inspirational messages from all TSD Engineers'] },
         { part: 'program', time: '7:20 PM', title: 'Re-energize & Refuel',
