@@ -100,9 +100,9 @@
          Titles/segments containing "Raffle" get a ticket icon; the LAST
          card is the finale (disco ball + confetti). */
       items: [
-        { part: 'before', time: '3:00 PM', title: 'Blessed Connection',
+        { part: 'before', time: '4:00 – 5:00 PM', title: 'Blessed Connection',
           segment: 'Mass' },
-        { part: 'before', time: '4:00 PM', title: 'Plug In & Play',
+        { part: 'before', time: '5:00 – 6:00 PM', title: 'Plug In & Play',
           segment: 'Games' },
         { part: 'program', time: '6:00 PM', title: 'Power On!',
           segment: 'Program Proper: 1st Band Set' },
